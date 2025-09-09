@@ -45,57 +45,123 @@ export function CartItem({
 
   return (
     <>
-      <div className="flex items-center gap-4 p-4 bg-white rounded-lg border border-gray-200">
-        <Checkbox
-          checked={isSelected}
-          onChange={() => onToggle(item.id)}
-        />
-        
-        <div className="relative w-20 h-20 flex-shrink-0">
-          <Image
-            src={item.imageUrl}
-            alt={item.name}
-            fill
-            className="object-cover rounded-md"
+      <div className="p-4 bg-white rounded-lg border border-gray-200">
+        {/* Desktop Layout */}
+        <div className="hidden sm:flex items-center gap-4">
+          <Checkbox
+            checked={isSelected}
+            onChange={() => onToggle(item.id)}
           />
-        </div>
-        
-        <div className="flex-1 min-w-0">
-          <h3 className="font-medium text-gray-900 truncate">{item.name}</h3>
-          <p className="text-lg font-bold text-gray-900 mt-1">
-            {formatPrice(item.price)}원
-          </p>
-        </div>
-        
-        <div className="flex items-center gap-2">
+          
+          <div className="relative w-20 h-20 flex-shrink-0">
+            <Image
+              src={item.imageUrl}
+              alt={item.name}
+              fill
+              className="object-cover rounded-md"
+            />
+          </div>
+          
+          <div className="flex-1 min-w-0">
+            <h3 className="font-medium text-gray-900 truncate">{item.name}</h3>
+            <p className="text-lg font-bold text-gray-900 mt-1">
+              {formatPrice(item.price)}원
+            </p>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleQuantityDecrease}
+              className="w-8 h-8 p-0 flex items-center justify-center"
+            >
+              -
+            </Button>
+            <span className="w-8 text-center text-sm font-medium">
+              {item.quantity}
+            </span>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
+              className="w-8 h-8 p-0 flex items-center justify-center"
+            >
+              +
+            </Button>
+          </div>
+          
           <Button
-            variant="secondary"
+            variant="danger"
             size="sm"
-            onClick={handleQuantityDecrease}
-            className="w-8 h-8 p-0 flex items-center justify-center"
+            onClick={() => setShowDeleteConfirm(true)}
           >
-            -
-          </Button>
-          <span className="w-8 text-center text-sm font-medium">
-            {item.quantity}
-          </span>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-            className="w-8 h-8 p-0 flex items-center justify-center"
-          >
-            +
+            삭제
           </Button>
         </div>
-        
-        <Button
-          variant="danger"
-          size="sm"
-          onClick={() => setShowDeleteConfirm(true)}
-        >
-          삭제
-        </Button>
+
+        {/* Mobile Layout */}
+        <div className="sm:hidden">
+          {/* First Row: Checkbox + Image + Product Info */}
+          <div className="flex items-start gap-3 mb-3">
+            <Checkbox
+              checked={isSelected}
+              onChange={() => onToggle(item.id)}
+              className="mt-1"
+            />
+            
+            <div className="relative w-16 h-16 flex-shrink-0">
+              <Image
+                src={item.imageUrl}
+                alt={item.name}
+                fill
+                className="object-cover rounded-md"
+              />
+            </div>
+            
+            <div className="flex-1 min-w-0">
+              <h3 className="font-medium text-gray-900 text-sm leading-tight mb-1">
+                {item.name}
+              </h3>
+              <p className="text-base font-bold text-gray-900">
+                {formatPrice(item.price)}원
+              </p>
+            </div>
+          </div>
+          
+          {/* Second Row: Quantity Controls + Delete Button */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleQuantityDecrease}
+                className="w-8 h-8 p-0 flex items-center justify-center"
+              >
+                -
+              </Button>
+              <span className="w-8 text-center text-sm font-medium">
+                {item.quantity}
+              </span>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
+                className="w-8 h-8 p-0 flex items-center justify-center"
+              >
+                +
+              </Button>
+            </div>
+            
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={() => setShowDeleteConfirm(true)}
+            >
+              삭제
+            </Button>
+          </div>
+        </div>
       </div>
 
       {showDeleteConfirm && (
